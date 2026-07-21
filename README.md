@@ -8,7 +8,7 @@ Componenta **Performer** din ciclul de procesare automatizată a rapoartelor anu
 ## 🚀 Ce face proiectul?
 
 * **Preluare Tranzacții:** Prelucrează fiecare item individual extras din UiPath Orchestrator Queue (populat anterior de Dispatcher).
-* **Descarcare & Centralizare:** Descarcă rapoartele lunare în format `.csv` pentru fiecare furnizor (`Tax ID`), le unește într-un singur fișier Excel anulat (`.xlsx`) și creează raportul final.
+* **Descarcare & Centralizare:** Descarcă rapoartele lunare în format `.xlsx` pentru fiecare furnizor (`Tax ID`), le unește într-un singur fișier Excel anulat (`.xlsx`) și creează raportul final.
 * **Upload & Confirmare:** Încarcă raportul anual consolidat în ACME System 1, obține codul unic de confirmare și actualizează statusul tranzacției în platformă.
 
 ## 📁 Structura proiectului
