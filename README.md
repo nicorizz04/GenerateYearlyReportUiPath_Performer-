@@ -1,66 +1,44 @@
-# Generate Yearly Report - Performer (Windows)
+# 📊 Generate Yearly Report - Performer (Windows)
 
-## Overview
-This repository contains the **Performer** component of the automated Yearly Report processing architecture. Operating within the standard UiPath **Robotic Enterprise Framework (REFramework)** on the Windows target framework (.NET 6), this robot consumes individual queue items in real-time, executing atomic operational transactions over high-volume data pools.
+![UiPath](https://img.shields.io/badge/UiPath-REFramework-FA4616?style=for-the-badge&logo=uipath&logoColor=white)
+![NET Framework](https://img.shields.io/badge/.NET_6-Windows-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 
-The Performer extracts transaction metadata pushed by the Dispatcher, down-samples monthly file sets from the enterprise database (.csv format), merges localized reports into a unified Excel database (.xlsx) per vendor, uploads the resulting asset, obtains unique system confirmation tokens, and finishes the execution thread by modifying item states.
+Componenta **Performer** din ciclul de procesare automatizată a rapoartelor anuale (*Yearly Report Generation*). Proiectul este dezvoltat pe baza **Robotic Enterprise Framework (REFramework)** pentru arhitectura modernă Windows (.NET 6).
 
----
+## 🚀 Ce face proiectul?
 
-## Project Structure
-The folder blueprint segregates development layers, local caching matrices, and error reporting dumps:
+* **Preluare Tranzacții:** Prelucrează fiecare item individual extras din UiPath Orchestrator Queue (populat anterior de Dispatcher).
+* **Descarcare & Centralizare:** Descarcă rapoartele lunare în format `.csv` pentru fiecare furnizor (`Tax ID`), le unește într-un singur fișier Excel anulat (`.xlsx`) și creează raportul final.
+* **Upload & Confirmare:** Încarcă raportul anual consolidat în ACME System 1, obține codul unic de confirmare și actualizează statusul tranzacției în platformă.
 
-```text
+## 📁 Structura proiectului
+
 Generate_Yearly_Report_Performer_Windows/
-├── .entities/
-├── .local/
-│   └── AllDependencies.json        # Manages execution dependencies
 ├── Data/
-│   ├── Config.xlsx                 # Environment Assets, Parameters, and Retry limits
-│   ├── Input/
-│   ├── Output/
-│   ├── Reports/                    # Local workspace for consolidating data sheets
-│   └── Temp/
-├── Documentation/
-│   └── REFramework Documentation-EN.pdf
-├── Exceptions_Screenshots/         # Automatic screen captures on process failures
-├── Main.xaml                       # Master Architecture Engine
-├── Process.xaml                    # Core transaction execution module
-└── project.json                    # Dependency and framework compilation manifests
-```
+│   ├── Config.xlsx                     # Setări de mediu, Assets și Queue Name
+│   ├── Reports/                        # Workspace local pentru consolidarea rapoartelor
+│   └── Temp/                           # Fișiere temporare de lucru
+├── Exceptions_Screenshots/              # Capturi de ecran salvate automat în caz de eroare
+├── Framework/                          # Modulele standard REFramework
+├── System1/                            # Workflow-uri specifice ACME System 1
+├── Main.xaml                           # Orchestratorul principal
+├── Process.xaml                        # Modulul principal de execuție a tranzacțiilor
+└── project.json                        # Dependențe și configurație
 
----
+## ⚙️ Configurare & Setări (`Data/Config.xlsx`)
 
-## REFramework State Management
-The architecture uses a transaction-level looping pattern to isolate system failures and preserve independent task execution:
-1. **Initialization:** Pulls globally scoped parameters from `Config.xlsx`, connects to secure Orchestrator Assets, and provisions clear local runtime states.
-2. **Get Transaction Data:** Monitored by the Orchestrator Queue Engine. Pulls the next atomic Vendor ID task sequentially.
-3. **Process Transaction:** Performs monthly data extractions, unifies reports under an annual Excel structure, uploads the artifact, and assigns confirmation tokens.
-4. **End Process:** Triggers orderly termination of active browser instances, logs processing metrics, and safely shuts down.
+* **`OrchestratorQueueName`**: `YearlyReport_Performer_Queue`
+* **`ACME_Url`**: `https://acme-test.uipath.com/`
+* **`ACME_Credential`**: `ACME_User_Credentials`
+* **`MaxRetryNumber`**: `0` (Reîncercările sunt gestionate direct de regulile din Orchestrator)
 
----
+## 🛠️ Cum se folosește?
 
-## Operational Control Matrix (`Data/Config.xlsx`)
-Key environment constants externalized for zero-code changes during maintenance:
-* **logF_BusinessProcessName:** `Generate_Yearly_Report_Performer`
-* **OrchestratorQueueName:** `YearlyReport_Performer_Queue`
-* **ACME_Url:** `https://acme-test.uipath.com/`
-* **ACME_Credential:** `ACME_User_Credentials`
-* **MaxRetryNumber:** `0` *(Retries are safely delegated to and handled by Orchestrator rules)*
-
----
-
-## Quick Start & Deployment
-1. Ensure the matching Dispatcher job has run or that your Orchestrator Queue contains unpopulated elements.
-2. Clone the repository:
-   ```bash
+1. Asigură-te că Dispatcher-ul a rulat și există itemi disponibili în `YearlyReport_Performer_Queue`.
+2. Clonează repository-ul:
    git clone https://github.com/NicoriciIoan/Generate_Yearly_Report_Performer_Windows.git
-   ```
-3. Open `Main.xaml` inside UiPath Studio.
-4. Trigger a NuGet package restore to configure dependencies before initiating your execution test.
+3. Deschide `Main.xaml` în UiPath Studio și dă-i **Run**.
 
 ---
-
-## Project Credits
-* **Developer:** Nicorici Ioan
-* **Engineering Profile:** Applied Electronics, Faculty of Electronics, Telecommunications and Information Technology, National University of Science and Technology Politehnica Bucharest.
+**Developer:** Nicorici Ioan  
+**Profil:** Electronică Aplicată, Facultatea de Electronică, Telecomunicații și Tehnologia Informației (ETTI) - POLITEHNICA București
